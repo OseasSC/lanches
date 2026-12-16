@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { listarPedidosPorDia, type Pedido } from "@/lib/db";
 import { Carregando, TabelaPedidos } from "@/components/tabela-pedidos";
+import { ResumoTurnos } from "@/components/resumo-turnos";
 
 const diaFmt = new Intl.DateTimeFormat("pt-BR", {
   timeZone: "UTC",
@@ -62,8 +63,17 @@ async function Conteudo({
         )}
       </form>
 
-      {grupos.size === 0 && (
+      {grupos.size === 0 ? (
         <p className="text-slate-500">Nenhum pedido encontrado.</p>
+      ) : (
+        <ResumoTurnos
+          pedidos={pedidos}
+          titulo={
+            diaFiltro
+              ? `Total por turno em ${diaFmt.format(new Date(`${diaFiltro}T00:00:00Z`))}`
+              : "Total por turno (todos os dias)"
+          }
+        />
       )}
 
       <div className="space-y-8">

@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { buscarPedidos } from "@/lib/db";
 import { Carregando, TabelaPedidos } from "@/components/tabela-pedidos";
+import { ResumoTurnos } from "@/components/resumo-turnos";
 
 export default function HistoricoPage(props: PageProps<"/historico">) {
   return (
@@ -24,7 +25,6 @@ async function Conteudo({
   const { q } = await searchParams;
   const termo = typeof q === "string" ? q.trim() : "";
   const pedidos = await buscarPedidos(termo);
-  const total = pedidos.reduce((soma, p) => soma + p.quantidade, 0);
 
   return (
     <>
@@ -45,9 +45,10 @@ async function Conteudo({
         <p className="text-slate-500">Nenhum pedido encontrado.</p>
       ) : (
         <>
-          <p className="mb-3 text-sm text-slate-600">
-            {pedidos.length} pedido(s), {total} lanche(s)
-          </p>
+          <ResumoTurnos
+            pedidos={pedidos}
+            titulo={termo ? `Total por turno para "${termo}"` : "Total por turno"}
+          />
           <TabelaPedidos pedidos={pedidos} mostrarData />
         </>
       )}
