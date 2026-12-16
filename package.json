@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "db:migrate": "node --env-file=.env.local scripts/migrate.mjs"
+    "db:migrate": "node --env-file=.env.local scripts/migrate.mjs",
+    "db:seed": "node --env-file=.env.local scripts/seed.mjs",
+    "db:limpar-testes": "node --env-file=.env.local scripts/seed.mjs --limpar"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",
